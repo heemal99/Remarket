@@ -1,7 +1,6 @@
-
 import 'package:material_ui/material_ui.dart';
-import 'onboarding_page.dart';
-import 'login_page.dart';
+import 'package:remarket/pages/login_page.dart';
+import 'package:remarket/pages/onboarding_page.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
@@ -11,15 +10,15 @@ class SplashPage extends StatelessWidget {
     // TODO: implement build
     return Scaffold(
       backgroundColor: const Color(0xFF145A35),
-      body : SafeArea(
-        child : Padding(
+      body: SafeArea(
+        child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // app logo name and tagline
-              Column(
-                children: const [
+              const Column(
+                children: [
                   SizedBox(height: 15),
                   Icon(
                     Icons.shopping_bag,
@@ -32,14 +31,14 @@ class SplashPage extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 34,
                       fontWeight: FontWeight.bold,
-                      color : Colors.white,
+                      color: Colors.white,
                     ),
                   ),
 
-                  SizedBox(height : 6),
+                  SizedBox(height: 6),
                   Text(
                     'Give products a second life.',
-                    style : TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       color: Colors.white70,
                     ),
@@ -47,7 +46,7 @@ class SplashPage extends StatelessWidget {
                 ],
               ),
 
-              //2. feature card 
+              //2. feature card
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -80,7 +79,7 @@ class SplashPage extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color:Color(0xFF145A35),
+                        color: Color(0xFF145A35),
                       ),
                     ),
 
@@ -97,7 +96,7 @@ class SplashPage extends StatelessWidget {
                 ),
               ),
 
-              //3. sign in and get started buttons 
+              //3. sign in and get started buttons
               Column(
                 children: [
                   SizedBox(
@@ -111,7 +110,7 @@ class SplashPage extends StatelessWidget {
                       onPressed: () {
                         Navigator.push(
                           context,
-                           MaterialPageRoute(
+                          MaterialPageRoute(
                             builder: (context) => const OnboardingPage(),
                           ),
                         );
@@ -134,7 +133,7 @@ class SplashPage extends StatelessWidget {
                       const Text(
                         'Already have an account?',
                         style: TextStyle(
-                          color:Colors.white,
+                          color: Colors.white,
                         ),
                       ),
 
@@ -148,7 +147,7 @@ class SplashPage extends StatelessWidget {
                           );
                         },
 
-                        child: const Text (
+                        child: const Text(
                           'Sign in',
                           style: TextStyle(
                             color: Colors.white,
@@ -163,7 +162,7 @@ class SplashPage extends StatelessWidget {
                 ],
               ),
             ],
-          ), 
+          ),
         ),
       ),
     );

@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'login_page.dart';
+import 'package:remarket/pages/login_page.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
-  @override 
+  @override
   State<OnboardingPage> createState() => _OnboardingPageState();
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  // Keeps track of which onboarding screen we are on (0, 1, or 2)
+  // Keeps track of which onboarding screen (0, 1, or 2)
   int currentIndex = 0;
 
   // Simple lists holding the content for our 3 onboarding screens
@@ -55,23 +55,23 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   if (currentIndex < 2)
-                  TextButton(
-                    onPressed: goToLogin,
-                     child: const Text(
-                      'Skip',
-                      style: TextStyle(
-                        color: Color(0xFF145A35),
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                    TextButton(
+                      onPressed: goToLogin,
+                      child: const Text(
+                        'Skip',
+                        style: TextStyle(
+                          color: Color(0xFF145A35),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  )
-                  else 
-                  const SizedBox(height: 48),
+                    )
+                  else
+                    const SizedBox(height: 48),
                 ],
               ),
 
-              //2.centre Icon Title and description 
+              //2.centre Icon Title and description
               Column(
                 children: [
                   Container(
@@ -113,21 +113,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ),
 
               //3. page dots + next/get started BUttons
-
               Column(
                 children: [
-                  //smple 3 dot progress indictor 
+                  //smple 3 dot progress indictor
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         height: 10,
-                        width: currentIndex == 0 ? 24 :10,
+                        width: currentIndex == 0 ? 24 : 10,
                         decoration: BoxDecoration(
                           color: currentIndex == 0
-                          ? const Color(0xFF145A35)
-                          : Colors.grey.shade300,
+                              ? const Color(0xFF145A35)
+                              : Colors.grey.shade300,
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
@@ -135,11 +134,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       Container(
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         height: 10,
-                        width: currentIndex == 1 ? 24 :10,
+                        width: currentIndex == 1 ? 24 : 10,
                         decoration: BoxDecoration(
                           color: currentIndex == 1
-                          ? const Color(0xFF145A35)
-                          :Colors.grey.shade300,
+                              ? const Color(0xFF145A35)
+                              : Colors.grey.shade300,
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
@@ -150,8 +149,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         width: currentIndex == 2 ? 24 : 10,
                         decoration: BoxDecoration(
                           color: currentIndex == 2
-                          ? const Color(0xFF145A35)
-                          :Colors.grey.shade300,
+                              ? const Color(0xFF145A35)
+                              : Colors.grey.shade300,
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
