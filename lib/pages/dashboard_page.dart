@@ -206,7 +206,7 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top Header: Re-Market NP + Location + Bell + Profile
+          // Top Header
           Row(
             children: [
               Column(
@@ -215,7 +215,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   Row(
                     children: [
                       const Text(
-                        'Re-Market',
+                        'Re Market',
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,

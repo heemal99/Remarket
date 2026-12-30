@@ -42,7 +42,7 @@ class SplashPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
-                    'Re-Market',
+                    'Re Market',
                     style: TextStyle(
                       fontSize: 34,
                       fontWeight: FontWeight.w800,
@@ -113,7 +113,7 @@ class SplashPage extends StatelessWidget {
                           ),
                           SizedBox(height: 2),
                           Text(
-                            'Buy and sell pre-loved items safely while avoiding CO₂ waste.',
+                            'Buy and sell pre loved items safely while avoiding CO₂ waste.',
                             style: TextStyle(
                               color: Colors.white70,
                               fontSize: 12,

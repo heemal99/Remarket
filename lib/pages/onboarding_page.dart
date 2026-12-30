@@ -22,14 +22,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
   ];
 
   final List<String> titles = [
-    'Discover Pre-Loved Finds',
+    'Discover Pre Loved Finds',
     'Safe Community Handoffs',
     'Track Your Eco Impact',
   ];
 
   final List<String> descriptions = [
-    'Browse verified jackets, tech, furniture, and more across Kathmandu Valley.',
-    'Chat directly with buyers and sellers in Pulchowk, Thamel, Patan, and Baneshwor.',
+    'Browse verified products across Kathmandu Valley.',
+    'Chat directly with buyers and sellers across Kathmandu.',
     'Every item you reuse saves money and avoids unnecessary CO₂ emissions.',
   ];
 
