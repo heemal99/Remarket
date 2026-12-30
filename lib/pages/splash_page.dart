@@ -5,161 +5,178 @@ import 'package:remarket/pages/onboarding_page.dart';
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 
+  static const Color darkGreen = Color(0xFF145A35);
+  static const Color mintGreen = Color(0xFF7CE8A5);
+
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Scaffold(
-      backgroundColor: const Color(0xFF145A35),
+      backgroundColor: darkGreen,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(24),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // app logo name and tagline
-              const Column(
-                children: [
-                  SizedBox(height: 15),
-                  Icon(
-                    Icons.shopping_bag,
-                    color: Colors.white,
-                    size: 50,
+              const Spacer(),
+              // Logo badge
+              Container(
+                height: 88,
+                width: 88,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: mintGreen.withValues(alpha: 0.5),
+                    width: 1.5,
                   ),
-                  SizedBox(height: 10),
-                  Text(
-                    'Re Market',
+                ),
+                child: const Icon(
+                  Icons.eco_rounded,
+                  size: 48,
+                  color: mintGreen,
+                ),
+              ),
+              const SizedBox(height: 20),
+              // Title + NP badge
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Re-Market',
                     style: TextStyle(
                       fontSize: 34,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w800,
                       color: Colors.white,
+                      letterSpacing: -0.5,
                     ),
                   ),
-
-                  SizedBox(height: 6),
-                  Text(
-                    'Give products a second life.',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.white70,
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: mintGreen,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Text(
+                      'NP',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: darkGreen,
+                      ),
                     ),
                   ),
                 ],
               ),
-
-              //2. feature card
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+              const SizedBox(height: 10),
+              const Text(
+                'Give Good Things a Second Life in Nepal',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: Colors.white70,
                 ),
-
-                child: Column(
+              ),
+              const SizedBox(height: 28),
+              // Feature card
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.16),
+                  ),
+                ),
+                child: const Row(
                   children: [
-                    Container(
-                      height: 120,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE8F5E9),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-
-                      child: const Icon(
-                        Icons.recycling,
-                        size: 70,
-                        color: Color(0xFF145A35),
-                      ),
+                    Icon(
+                      Icons.verified_user_outlined,
+                      color: mintGreen,
+                      size: 28,
                     ),
-
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Discover pre owned Treasures',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF145A35),
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Find authentic pre owned items at a resonable price and give them  a second life.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.black54,
+                    SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Trusted Valley Handoffs',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          Text(
+                            'Buy and sell pre-loved items safely while avoiding CO₂ waste.',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-
-              //3. sign in and get started buttons
-              Column(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: const Color(0xFF145A35),
-                      ),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const OnboardingPage(),
-                          ),
-                        );
-                      },
-
-                      child: const Text(
-                        'Get Started',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+              const Spacer(),
+              // Get Started button
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: mintGreen,
+                    foregroundColor: darkGreen,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    elevation: 0,
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const OnboardingPage()),
+                    );
+                  },
+                  child: const Text(
+                    'Get Started',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              // Sign in button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.4),
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text(
-                        'Already have an account?',
-                        style: TextStyle(
-                          color: Colors.white,
-                        ),
-                      ),
-
-                      TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const LoginPage(),
-                            ),
-                          );
-                        },
-
-                        child: const Text(
-                          'Sign in',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            decoration: TextDecoration.underline,
-                            decorationColor: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ],
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const LoginPage()),
+                    );
+                  },
+                  child: const Text(
+                    'I already have an account',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                   ),
-                ],
+                ),
               ),
             ],
           ),
