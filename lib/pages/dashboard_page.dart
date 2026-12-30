@@ -62,7 +62,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   Icons.chat_bubble,
                   'Messages',
                 ),
-                _buildNavItem(4, Icons.eco_outlined, Icons.eco, 'Re Eco'),
+                _buildNavItem(4, Icons.eco_outlined, Icons.eco, 'Re-Eco'),
               ],
             ),
           ),
@@ -90,7 +90,7 @@ class _DashboardPageState extends State<DashboardPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              isSelected ? activeIcon : Icon,
+              isSelected ? activeIcon : icon,
               color: isSelected ? darkGreen : const Color(0xFF5F6A63),
               size: 24,
             ),
@@ -156,38 +156,38 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  //tab 1 - home dashboard
+  // TAB 1: HOME DASHBOARD
   Widget _buildHome() {
     final products = [
       {
         'badge': 'Verified',
         'badgeColor': const Color(0xFFBDF5CF),
         'title': 'Suede Bomber Jacket',
-        'Price': 'NPR 2,500',
+        'price': 'NPR 2,500',
         'location': 'Pulchowk',
         'status': 'Active',
-        'Icon': Icons.checkroom,
-        'ImageBg': const Color(0xFFE8D5BE),
+        'image': 'assets/images/jacket.jpg',
+        'imageBg': const Color(0xFFE8D5BE),
       },
       {
         'badge': 'Like New',
         'badgeColor': Colors.white,
         'title': 'Sony Headphones',
-        'Price': 'NPR 18,500',
+        'price': 'NPR 18,500',
         'location': 'Thamel',
         'status': 'Escrow',
-        'Icon': Icons.headphones,
-        'ImageBg': const Color(0xFFDCE1E3),
+        'image': 'assets/images/headphone.jpg',
+        'imageBg': const Color(0xFFDCE1E3),
       },
       {
         'badge': 'Good',
         'badgeColor': const Color(0xFFBDF5CF),
-        'title': 'Fantech Keyboard',
-        'Price': 'NPR 6,200',
+        'title': 'Fantech keyboard',
+        'price': 'NPR 6,200',
         'location': 'Patan',
         'status': 'Active',
-        'Icon': Icons.keyboard,
-        'ImageBg': const Color(0xFFD9E4EC),
+        'image': 'assets/images/keyboard.jpg',
+        'imageBg': const Color(0xFFD9E4EC),
       },
       {
         'badge': 'Like New',
@@ -196,7 +196,7 @@ class _DashboardPageState extends State<DashboardPage> {
         'price': 'NPR 4,800',
         'location': 'Baneshwor',
         'status': 'Active',
-        'icon': Icons.table_restaurant,
+        'image': 'assets/images/table.jpg',
         'imageBg': const Color(0xFFEBE2D3),
       },
     ];
@@ -206,7 +206,7 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // top header - Remarket np, location, bell and profile
+          // Top Header: Re-Market NP + Location + Bell + Profile
           Row(
             children: [
               Column(
@@ -215,7 +215,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   Row(
                     children: [
                       const Text(
-                        'Re Market',
+                        'Re-Market',
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
@@ -253,7 +253,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       ),
                       SizedBox(width: 2),
                       Text(
-                        'Kathmandu,NP',
+                        'Kathmandu, NP',
                         style: TextStyle(fontSize: 11, color: Colors.black54),
                       ),
                     ],
@@ -286,7 +286,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
           const SizedBox(height: 14),
 
-          // searchbar and filter button
+          // Search Bar + Filter Button
           Row(
             children: [
               Expanded(
@@ -299,18 +299,11 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                   child: const Row(
                     children: [
-                      Icon(
-                        Icons.search,
-                        color: Colors.black45,
-                        size: 20,
-                      ),
+                      Icon(Icons.search, color: Colors.black45, size: 20),
                       SizedBox(width: 8),
                       Text(
-                        'Find Pre loved items in Nepal',
-                        style: TextStyle(
-                          color: Colors.black45,
-                          fontSize: 13,
-                        ),
+                        'Find pre-loved items in Nepal...',
+                        style: TextStyle(color: Colors.black45, fontSize: 13),
                       ),
                     ],
                   ),
@@ -324,18 +317,14 @@ class _DashboardPageState extends State<DashboardPage> {
                   color: Color(0xFFEDEDEA),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.tune,
-                  color: Colors.black87,
-                  size: 20,
-                ),
+                child: const Icon(Icons.tune, color: Colors.black87, size: 20),
               ),
             ],
           ),
 
           const SizedBox(height: 16),
 
-          //darkgreen live tracker / circular impact banner
+          // Dark Green Live Tracker / Circular Impact Banner
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(16),
@@ -360,11 +349,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       ),
                       child: const Row(
                         children: [
-                          Icon(
-                            Icons.circle,
-                            color: mintGreen,
-                            size: 8,
-                          ),
+                          Icon(Icons.circle, color: mintGreen, size: 8),
                           SizedBox(width: 6),
                           Text(
                             'Live Tracker',
@@ -504,7 +489,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
           const SizedBox(height: 12),
 
-          // 2-Column Product Grid (Dummy Data matching Figma)
+          // 2-Column Product Grid
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -524,7 +509,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 item['price'] as String,
                 item['location'] as String,
                 item['status'] as String,
-                item['icon'] as IconData,
+                item['image'] as String,
                 item['imageBg'] as Color,
               );
             },
@@ -748,7 +733,7 @@ class _DashboardPageState extends State<DashboardPage> {
     String price,
     String location,
     String status,
-    IconData icon,
+    String imagePath,
     Color imageBg,
   ) {
     return DecoratedBox(
@@ -763,19 +748,17 @@ class _DashboardPageState extends State<DashboardPage> {
           Expanded(
             child: Stack(
               children: [
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: imageBg,
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(14),
-                    ),
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
                   ),
-                  child: Center(
-                    child: Icon(
-                      icon,
-                      size: 52,
-                      color: darkGreen.withValues(alpha: .75),
+                  child: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    color: imageBg,
+                    child: Image.asset(
+                      imagePath,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
